@@ -85,7 +85,7 @@ export default function PostQuestionDetails() {
     }
 
     return (
-        <main className="mx-auto max-w-4xl space-y-6 ">
+        <main className="mx-auto space-y-6 ">
             <Link
                 to="/dashboard/post-questions"
                 className="text-sm font-medium text-sky-700 "

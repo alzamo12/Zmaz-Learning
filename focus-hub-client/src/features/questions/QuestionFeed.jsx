@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Link } from "react-router";
-import { useQuestions } from "./questionQueries";
 
 const classes = [
     "Class 6", "Class 7", "Class 8", "Class 9",
@@ -12,20 +10,11 @@ const subjects = [
     "Physics", "Chemistry", "Biology", "ICT",
 ];
 
-export default function QuestionFeed() {
-    const [className, setClassName] = useState("");
-    const [subject, setSubject] = useState("");
-    const [searchInput, setSearchInput] = useState("");
-    const [search, setSearch] = useState("");
-    const [page, setPage] = useState(1);
-
-    const { data, isPending, isError, error, isFetching } = useQuestions({
-        className,
-        subject,
-        search,
-        page,
-        limit: 10,
-    });
+export default function QuestionFeed({
+    className, setClassName, subject, setSubject, searchInput, setSearchInput, search, setSearch, page, setPage,
+    data, isPending, isError, error, isFetching
+}) {
+   
 
     function updateFilter(setter, value) {
         setter(value);
@@ -47,17 +36,19 @@ export default function QuestionFeed() {
     const questions = data.questions;
     const pagination = data.pagination;
 
+    console.log(data)
+
     return (
         <section className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 dark:text-white">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ">
                 <select
                     value={className}
                     onChange={(e) => updateFilter(setClassName, e.target.value)}
                     className="rounded-lg border p-3"
                 >
-                    <option value="">All classes</option>
+                    <option value="" className="dark:bg-black text-base-content">All classes</option>
                     {classes.map((item) => (
-                        <option key={item} value={item}>{item}</option>
+                        <option className=" dark:bg-black text-base-content" key={item} value={item}>{item}</option>
                     ))}
                 </select>
 
@@ -66,9 +57,9 @@ export default function QuestionFeed() {
                     onChange={(e) => updateFilter(setSubject, e.target.value)}
                     className="rounded-lg border p-3"
                 >
-                    <option value="">All subjects</option>
+                    <option value="" className="dark:bg-black text-base-content">All subjects</option>
                     {subjects.map((item) => (
-                        <option key={item} value={item}>{item}</option>
+                        <option className="dark:bg-black text-base-content" key={item} value={item}>{item}</option>
                     ))}
                 </select>
 
@@ -96,7 +87,7 @@ export default function QuestionFeed() {
                 <p className="text-xs text-slate-500">Updating feed...</p>
             )}
 
-            {questions.length === 0 ? (
+            {questions?.length === 0 ? (
                 <div className="rounded-xl border border-dashed p-8 text-center">
                     <h3 className="font-semibold">No questions found</h3>
                     <p className="mt-1 text-sm text-slate-500">
@@ -125,7 +116,7 @@ export default function QuestionFeed() {
                             </div>
 
                             <Link
-                                to={`/post-questions/${question._id}`}
+                                to={`/dashboard/post-questions/${question._id}`}
                                 className="text-lg font-bold text-base-content hover:text-sky-700"
                             >
                                 {question.title}

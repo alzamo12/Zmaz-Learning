@@ -7,6 +7,12 @@ export function createQuestionApi(axiosPublic, axiosSecure) {
             return data;
         },
 
+        async getPrivateQuestions(params){
+            const { data } = await axiosSecure.get(BASE_URL, { params });
+            return data;
+        },
+
+
         async getQuestion(id) {
             const { data } = await axiosPublic.get(`${BASE_URL}/${id}`);
             return data.question;

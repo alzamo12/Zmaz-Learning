@@ -26,7 +26,7 @@ app.use(cors({
         // 'https://focus-hub-client.vercel.app'
         'https://focus-hub-client.vercel.app'
     ],
-    credentials: true,
+    // credentials: true,
 }));
 
 // routes
@@ -42,7 +42,7 @@ app.use("/api/budget", budgetRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/notes", notesRoutes);
 app.use("/api/dashboard", dashboardRoutes);
-app.use("/api/create_payment_intent", paymentRoutes);
+// app.use("/api/create_payment_intent", paymentRoutes);
 app.use("/api/summarization", summarizerRoutes);
 app.use("/api/questions", questionRoutes)
 app.use((err, req, res, next) => {

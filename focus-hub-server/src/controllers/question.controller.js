@@ -6,6 +6,7 @@ import {
   getQuestionById,
   addAnswer,
   acceptAnswer,
+  getPostsByUserEmailService,
 } from "../services/question.service.js";
 
 const allowedClasses = new Set([
@@ -163,7 +164,7 @@ export async function createQuestionController(req, res) {
 
     return res.status(500).json({ message: "Failed to create question" });
   }
-}
+};
 
 export async function getQuestionsController(req, res) {
   try {
@@ -271,3 +272,25 @@ export async function acceptAnswerController(req, res) {
     res.status(500).json({ message: "Failed to update accepted answer" });
   }
 }
+
+export const getUserPostsController = async (req, res) => {
+  try {
+    // const { email } = req.query;
+
+
+    const posts = await getPostsByUserEmailService(req.query );
+
+    return res.status(200).send({
+      success: true,
+      count: posts.length,
+      data: posts,
+    });
+  } catch (error) {
+    console.error("Get user posts error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve user posts",
+    });
+  }
+};

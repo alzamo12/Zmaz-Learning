@@ -103,11 +103,14 @@ export default function QuestionForm() {
                     value={className}
                     onChange={(e) => setClassName(e.target.value)}
                     required
-                    className="w-full rounded-lg border p-3"
+                    className="w-full rounded-lg border p-3 "
+                // className="dark:bg-black text-base-content"
                 >
-                    <option value="">Select your class</option>
+                    <option className="dark:bg-black text-base-content" value="">Select your class</option>
                     {classes.map((item) => (
-                        <option key={item} value={item}>
+                        <option
+                            className="dark:bg-black text-base-content"
+                            key={item} value={item}>
                             {item}
                         </option>
                     ))}
@@ -119,9 +122,11 @@ export default function QuestionForm() {
                     required
                     className="w-full rounded-lg border p-3"
                 >
-                    <option value="">Select subject</option>
+                    <option className="dark:bg-black text-base-content" value="">Select subject</option>
                     {subjects.map((item) => (
-                        <option key={item} value={item}>
+                        <option
+                            className="dark:bg-black text-base-content"
+                            key={item} value={item}>
                             {item}
                         </option>
                     ))}

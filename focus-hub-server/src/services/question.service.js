@@ -177,4 +177,66 @@ export async function acceptAnswer(questionId, answerId, email) {
     );
 
     return { acceptedAnswerId };
-}
+};
+
+
+export const getPostsByUserEmailService = async (query) => {
+    const questionCollection = await getCollection(COLLECTION);
+    const { className, subject, search, page = 1, limit = 10, email } = query;
+    const filter = {
+        'author.email': email
+    };
+
+
+    if (className) filter.className = className;
+    if (subject) filter.subject = subject;
+
+    if (search) {
+        const safeSearch = escapeRegex(search);
+
+        filter.$or = [
+            { title: { $regex: safeSearch, $options: "i" } },
+            { body: { $regex: safeSearch, $options: "i" } },
+        ];
+    };
+
+    const skip = (page - 1) * limit;
+
+    const [questions, total] = await Promise.all([
+        questionCollection
+            .find(filter)
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit)
+            .project({
+                title: 1,
+                body: 1,
+                className: 1,
+                subject: 1,
+                author: 1,
+                image: 1,
+                answers: 1,
+                acceptedAnswerId: 1,
+                createdAt: 1,
+            })
+            .toArray(),
+
+        questionCollection.countDocuments(filter),
+    ]);
+
+    // const posts = await questionCollection
+    //     .find({ 'author.email': email })
+    //     .sort({ createdAt: -1 })
+    //     .toArray();
+    const result = {
+        questions,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit),
+        },
+    };
+
+    return result;
+};
