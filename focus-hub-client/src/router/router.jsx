@@ -19,6 +19,7 @@ import Pricing from "../pages/Pricing/Pricing";
 import AiSummarizer from "../pages/AiSummarizer/AiSummarizer";
 import PostQuestions from "../pages/PostQuestions/PostQuestions";
 import PostQuestionDetails from "../pages/PostQuestionDetails/PostQuestionDetails"
+import DoubtSolver from "../pages/DoubtSolver/DoubtSolver";
 
 const router = createBrowserRouter([
     {
@@ -84,6 +85,10 @@ const router = createBrowserRouter([
             {
                 path: 'post-questions/:id',
                 Component: PostQuestionDetails
+            },
+            {
+                path: "doubt-solver",
+                Component: DoubtSolver
             }
         ]
     },

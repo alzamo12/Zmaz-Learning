@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import homePage from "../../assets/comp-2.png"
+import homePage from "../../assets/laptop-screen.png"
 import { motion } from "motion/react";
 const Hero = () => {
     return (
-        <section className="relative overflow-hidden min-h-screen flex items-center">
+        <section className="relative overflow-hidden min-h-screen flex items-center py-4">
             {/* Background */}
             <div className="absolute inset-0 bg-gradient-to-br from-sky-100 via-base-100 to-cyan-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"></div>
 
@@ -34,21 +34,9 @@ const Hero = () => {
                             transition={{ duration: 0.5 }}
                             className="badge badge-info badge-outline mb-6 px-4 py-3"
                         >
-                            Student Productivity Toolkit
+                         <b>ZMAZ</b> LEARNING
                         </motion.div>
 
-                        {/* <motion.h1
-                            variants={{
-                                hidden: { opacity: 0, y: 30 },
-                                visible: { opacity: 1, y: 0 },
-                            }}
-                            transition={{ duration: 0.6 }}
-                            className="text-5xl lg:text-7xl font-black leading-tight"
-                        >
-                            Study <span className="text-sky-500">Smarter</span>,
-                            <br />
-                            Stay <span className="text-cyan-600">Organized</span>.
-                        </motion.h1> */}
                         <motion.h1
                             className="text-5xl lg:text-7xl font-black leading-tight"
                             animate={{
@@ -74,7 +62,7 @@ const Hero = () => {
                             transition={{ duration: 0.6 }}
                             className="mt-7 max-w-xl text-lg opacity-70 leading-8"
                         >
-                            FocusHub helps students manage classes, tasks, notes, exams,
+                            <b>ZMAZ Learning</b> helps students manage classes, tasks, notes, exams,
                             budgets, and study schedules in one beautiful workspace.
                         </motion.p>
 
@@ -86,7 +74,7 @@ const Hero = () => {
                             transition={{ duration: 0.5 }}
                             className="my-2 text-red-600"
                         >
-                            <b>#</b> You need to login first to get started
+                            {/* <b>#</b> You need to login first to get started */}
                         </motion.p>
 
                         <motion.div

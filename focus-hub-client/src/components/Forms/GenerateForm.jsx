@@ -7,6 +7,7 @@ import chapters from "../../data/chapters.json";
 import questionTypes from "../../data/questionTypes.json";
 import subjects from "../../data/subjects.json";
 import useInputStyles from "../../hooks/useInputStyles";
+import HSCNoteGenForm from "../../features/notes/HSCNoteGenForm";
 
 function LanguageSelector({ onChange }) {
     const [value, setValue] = useState(null);
@@ -69,7 +70,7 @@ const languages = [
     { value: "bangla", label: "Bangla" },
 ];
 
-
+const userClassData = ['ssc', 'hsc', 'admission'];
 
 const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
     const [subject, setSubject] = useState(null);
@@ -80,6 +81,7 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
     const [isQuestionFormType, setIsQuestionFormType] = useState(null);
     const [subTopic, setSubTopic] = useState(null);
     const [questionLevels, setQuestionLevels] = useState(null);
+    const [userClass, setUserClass] = useState('ssc');
     const customStyles = useInputStyles();
     const isDisabled = !subject || !level || !chapter || !subTopic || isPending || retryAfter > 0;
 
@@ -106,108 +108,121 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
 
     return (
         <div className="w-full border border-primary shadow-lg rounded-xl mt-5 p-6">
-            <div className="w-full mx-auto bg-base-100
+            <div role="tablist" className="tabs tabs-lift">
+                {
+                    userClassData.map(c => <a onClick={() => setUserClass(c)} role="tab"
+                        className={`tab ${c === userClass && "tab-active"}`}>{c}</a>)
+                }
+            </div>
+            {
+                userClass === 'ssc' ?
+                    <div>
+                        <div className="w-full mx-auto bg-base-100
         
          grid grid-cols-1 lg:grid-cols-2 
          gap-5 dark:text-white">
 
-                {/* Subjects */}
-                <div className="mb-4 w-full">
-                    <label className="block mb-2 font-medium">Subject</label>
-                    <Select
-                        styles={customStyles}
-                        options={subjects}
-                        value={subject}
-                        onChange={setSubject}
-                        placeholder="Select subject..."
-                    />
-                </div>
+                            {/* Subjects */}
+                            <div className="mb-4 w-full">
+                                <label className="block mb-2 font-medium">Subject</label>
+                                <Select
+                                    styles={customStyles}
+                                    options={subjects}
+                                    value={subject}
+                                    onChange={setSubject}
+                                    placeholder="Select subject..."
+                                />
+                            </div>
 
-                {/* Levels -- easy,hard, medium */}
-                <div className="mb-4 w-full">
-                    <label className="block mb-2 font-medium">Level</label>
-                    <Select
-                        styles={customStyles}
-                        options={questionLevels}
-                        value={level}
-                        onChange={setLevel}
-                        placeholder="Select difficulty level..."
-                    />
-                </div>
+                            {/* Levels -- easy,hard, medium */}
+                            <div className="mb-4 w-full">
+                                <label className="block mb-2 font-medium">Level</label>
+                                <Select
+                                    styles={customStyles}
+                                    options={questionLevels}
+                                    value={level}
+                                    onChange={setLevel}
+                                    placeholder="Select difficulty level..."
+                                />
+                            </div>
 
-                {/* Chapter */}
-                <div className="mb-4 full">
-                    <label className="block mb-2 font-medium">Chapter</label>
-                    <Select
-                        styles={customStyles}
-                        options={subject ? chapters[subject.value] : []}
-                        value={chapter}
-                        onChange={setChapter}
-                        placeholder={subject ? "Select chapter..." : "Select a subject first"}
-                        isDisabled={!subject}
-                    />
-                </div>
+                            {/* Chapter */}
+                            <div className="mb-4 full">
+                                <label className="block mb-2 font-medium">Chapter</label>
+                                <Select
+                                    styles={customStyles}
+                                    options={subject ? chapters[subject.value] : []}
+                                    value={chapter}
+                                    onChange={setChapter}
+                                    placeholder={subject ? "Select chapter..." : "Select a subject first"}
+                                    isDisabled={!subject}
+                                />
+                            </div>
 
-                {/* sub topic */}
-                <div className="mb-4 full">
-                    <label className="block mb-2 font-medium">Sub Topic</label>
-                    <Select
-                        styles={customStyles}
-                        options={chapter ? subTopics[subject.value][chapter.value] : []}
-                        value={subTopic}
-                        onChange={setSubTopic}
-                        placeholder={chapter ? "Select sub topic..." : "Select a chapter first"}
-                        isDisabled={!chapter}
-                    />
-                </div>
+                            {/* sub topic */}
+                            <div className="mb-4 full">
+                                <label className="block mb-2 font-medium">Sub Topic</label>
+                                <Select
+                                    styles={customStyles}
+                                    options={chapter ? subTopics[subject.value][chapter.value] : []}
+                                    value={subTopic}
+                                    onChange={setSubTopic}
+                                    placeholder={chapter ? "Select sub topic..." : "Select a chapter first"}
+                                    isDisabled={!chapter}
+                                />
+                            </div>
 
-                {/* Question Type */}
-                {
-                    isQuestionFormType && <div className="mb-4 full">
-                        <label className="block mb-2 font-medium">Question Type</label>
-                        <Select
-                            styles={customStyles}
-                            options={questionTypes}
-                            value={type}
-                            onChange={setType}
-                            placeholder="Select question type..."
-                        />
-                    </div>
-                }
+                            {/* Question Type */}
+                            {
+                                isQuestionFormType && <div className="mb-4 full">
+                                    <label className="block mb-2 font-medium">Question Type</label>
+                                    <Select
+                                        styles={customStyles}
+                                        options={questionTypes}
+                                        value={type}
+                                        onChange={setType}
+                                        placeholder="Select question type..."
+                                    />
+                                </div>
+                            }
 
-                {/* language */}
-                <div className="mb-4 full">
-                    <label className="block mb-2 font-medium">Language</label>
-                    <Select
-                        styles={customStyles}
-                        options={languages}
-                        value={language}
-                        onChange={setLanguage}
-                        placeholder={subject ? "Select language ..." : "Select a subject first"}
-                    />
-                </div>
+                            {/* language */}
+                            <div className="mb-4 full">
+                                <label className="block mb-2 font-medium">Language</label>
+                                <Select
+                                    styles={customStyles}
+                                    options={languages}
+                                    value={language}
+                                    onChange={setLanguage}
+                                    placeholder={subject ? "Select language ..." : "Select a subject first"}
+                                />
+                            </div>
 
 
-            </div>
-            <button
-                className={`w-full md:w-64 mt-4 bg-primary font-bold py-2 px-4 rounded text-black transition 
+                        </div>
+                        <button
+                            className={`w-full md:w-64 mt-4 bg-primary font-bold py-2 px-4 rounded text-black transition 
                        ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}
                     `}
-                onClick={() => {
-                    const data = { subject, chapter, level, subTopic, type, language };
-                    handleSubmit(data);
-                }}
-                disabled={isDisabled}
-            // disabled={isDisabled}
-            >
-                {retryAfter > 0 ?
-                    <span>retry after {retryAfter} seconds</span>
-                    :
-                    // <span>Generate Questions</span>
-                    formType === 'questions' ? 'Generate Questions' :
-                        formType === 'notes' && 'Generate Notes'
-                }
-            </button>
+                            onClick={() => {
+                                const data = { subject, chapter, level, subTopic, type, language };
+                                handleSubmit(data);
+                            }}
+                            disabled={isDisabled}
+                        // disabled={isDisabled}
+                        >
+                            {retryAfter > 0 ?
+                                <span>retry after {retryAfter} seconds</span>
+                                :
+                                // <span>Generate Questions</span>
+                                formType === 'questions' ? 'Generate Questions' :
+                                    formType === 'notes' && 'Generate Notes'
+                            }
+                        </button>
+                    </div> :
+                    <HSCNoteGenForm />
+            }
+
         </div>
     );
 };
