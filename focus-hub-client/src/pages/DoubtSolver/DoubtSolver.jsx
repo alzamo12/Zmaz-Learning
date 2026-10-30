@@ -442,7 +442,7 @@ const DoubtSolver = ({
             <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm">
 
                 {/* Conversation header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 bg-base-200/40 px-4 py-4 sm:px-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 bg-base-200/40 px-4 py-4 sm:px-6 overflow-y-hidden">
                     <div className="flex items-center gap-3">
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/40 text-secondary">
                             <svg

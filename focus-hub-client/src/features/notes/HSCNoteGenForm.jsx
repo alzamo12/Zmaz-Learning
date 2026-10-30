@@ -11,7 +11,7 @@ const languages = [
     { value: "english", label: "English" },
     { value: "bangla", label: "Bangla" },
 ];
-const HSCNoteGenForm = ({ formType, questionLevels, handleSubmit, retryAfter }) => {
+const HSCNoteGenForm = ({ formType, questionLevels, questionTypes, handleSubmit, retryAfter }) => {
     const [subject, setSubject] = useState(null);
     const [level, setLevel] = useState(null);
     const [chapter, setChapter] = useState(null);
@@ -47,102 +47,102 @@ const HSCNoteGenForm = ({ formType, questionLevels, handleSubmit, retryAfter }) 
 
     return (
 
-        <div 
+        <div
         // className="w-full mx-auto bg-base-100 grid grid-cols-1 lg:grid-cols-2 gap-5 dark:text-white"
         >
 
             <div className="w-full mx-auto bg-base-100  grid grid-cols-1 lg:grid-cols-2  gap-5 dark:text-white">
-  {/* Subject */}
-            <div className="mb-4 w-full">
-                <label className="block mb-2 font-medium">Subject</label>
-                <CreatableSelect
-                    styles={customStyles}
-                    options={subjects || []}
-                    value={subject}
-                    onChange={setSubject}
-                    placeholder="Select or type subject..."
-                    formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
-                />
-            </div>
-
-            {/* Level */}
-            <div className="mb-4 w-full">
-                <label className="block mb-2 font-medium">Level</label>
-                <CreatableSelect
-                    styles={customStyles}
-                    options={questionLevels || []}
-                    value={level}
-                    onChange={setLevel}
-                    placeholder="Select or type difficulty..."
-                    formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
-                />
-            </div>
-
-            {/* Chapter */}
-            <div className="mb-4 w-full">
-                <label className="block mb-2 font-medium">Chapter</label>
-                <CreatableSelect
-                    styles={customStyles}
-                    options={[]}
-                    value={chapter}
-                    onChange={setChapter}
-                    placeholder={
-                        subject
-                            ? "Select or type chapter..."
-                            : "Select a subject first"
-                    }
-                    isDisabled={!subject}
-                    formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
-                />
-            </div>
-
-            {/* Subtopic */}
-            <div className="mb-4 w-full">
-                <label className="block mb-2 font-medium">Sub Topic</label>
-                <CreatableSelect
-                    styles={customStyles}
-                    options={[]  }
-                    value={subTopic}
-                    onChange={setSubTopic}
-                    placeholder={
-                        chapter
-                            ? "Select or type subtopic..."
-                            : "Select a chapter first"
-                    }
-                    isDisabled={!chapter || !subject}
-                    formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
-                />
-            </div>
-
-            {/* Question Type */}
-            {/* {isQuestionFormType && (
+                {/* Subject */}
                 <div className="mb-4 w-full">
-                    <label className="block mb-2 font-medium">
-                        Question Type
-                    </label>
+                    <label className="block mb-2 font-medium">Subject</label>
                     <CreatableSelect
                         styles={customStyles}
-                        options={questionTypes}
-                        value={type}
-                        onChange={setType}
-                        placeholder="Select or type question type..."
+                        options={subjects || []}
+                        value={subject}
+                        onChange={setSubject}
+                        placeholder="Select or type subject..."
                         formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
                     />
                 </div>
-            )} */}
 
-            {/* Language */}
-            <div className="mb-4 w-full">
-                <label className="block mb-2 font-medium">Language</label>
-                <CreatableSelect
-                    styles={customStyles}
-                    options={languages}
-                    value={language}
-                    onChange={setLanguage}
-                    placeholder="Select or type language..."
-                    formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
-                />
-            </div>
+                {/* Level */}
+                <div className="mb-4 w-full">
+                    <label className="block mb-2 font-medium">Level</label>
+                    <CreatableSelect
+                        styles={customStyles}
+                        options={questionLevels || []}
+                        value={level}
+                        onChange={setLevel}
+                        placeholder="Select or type difficulty..."
+                        formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
+                    />
+                </div>
+
+                {/* Chapter */}
+                <div className="mb-4 w-full">
+                    <label className="block mb-2 font-medium">Chapter</label>
+                    <CreatableSelect
+                        styles={customStyles}
+                        options={[]}
+                        value={chapter}
+                        onChange={setChapter}
+                        placeholder={
+                            subject
+                                ? "Select or type chapter..."
+                                : "Select a subject first"
+                        }
+                        isDisabled={!subject}
+                        formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
+                    />
+                </div>
+
+                {/* Subtopic */}
+                <div className="mb-4 w-full">
+                    <label className="block mb-2 font-medium">Sub Topic</label>
+                    <CreatableSelect
+                        styles={customStyles}
+                        options={[]}
+                        value={subTopic}
+                        onChange={setSubTopic}
+                        placeholder={
+                            chapter
+                                ? "Select or type subtopic..."
+                                : "Select a chapter first"
+                        }
+                        isDisabled={!chapter || !subject}
+                        formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
+                    />
+                </div>
+
+                {/* Question Type */}
+                {isQuestionFormType && (
+                    <div className="mb-4 w-full">
+                        <label className="block mb-2 font-medium">
+                            Question Type
+                        </label>
+                        <CreatableSelect
+                            styles={customStyles}
+                            options={questionTypes}
+                            value={type}
+                            onChange={setType}
+                            placeholder="Select or type question type..."
+                            formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
+                        />
+                    </div>
+                )}
+
+                {/* Language */}
+                <div className="mb-4 w-full">
+                    <label className="block mb-2 font-medium">Language</label>
+                    <CreatableSelect
+                        styles={customStyles}
+                        options={languages}
+                        value={language}
+                        onChange={setLanguage}
+                        placeholder="Select or type language..."
+                        formatCreateLabel={(inputValue) => `Use "${inputValue}"`}
+                    />
+                </div>
 
 
             </div>
@@ -152,7 +152,7 @@ const HSCNoteGenForm = ({ formType, questionLevels, handleSubmit, retryAfter }) 
                        ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}
                     `}
                 onClick={() => {
-                    const data = { subject, chapter, level, subTopic, type, language, grade:'HSC' };
+                    const data = { subject, chapter, level, subTopic, type, language, grade: 'HSC' };
                     handleSubmit(data);
                 }}
                 disabled={isDisabled}

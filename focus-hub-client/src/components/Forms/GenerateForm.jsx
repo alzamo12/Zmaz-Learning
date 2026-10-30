@@ -225,6 +225,7 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                         retryAfter={retryAfter}
                         formType={formType}
                         questionLevels={questionLevels}
+                        questionTypes={questionTypes}
                     />
             }
 
