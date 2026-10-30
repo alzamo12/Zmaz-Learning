@@ -6,7 +6,7 @@ const ai = new GoogleGenAI({ apiKey: config.gemini_api_key });
 
 export const generateQuestionsOrNotes = async (prompt) => {
     const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash",
+        model: "gemini-2.5-flash",
         contents: prompt,
         config: {
             thinkingConfig: { thinkingBudget: 0 },
