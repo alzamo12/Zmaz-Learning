@@ -112,6 +112,8 @@ export const handleGetTodayClass = async (req, res) => {
 // dashboard month cls get api
 export const handleGetMonthClass = async (req, res) => {
     try {
+        console.log("class api hit")
+
         const result = await classesServices.getThisMonthClassesFromDB(req.query, req?.user?.email);
         // res.status(200).send(result);
         sendResponse(res, 200, 'This month Classes got successfully', result)

@@ -1,5 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import config from "../config/env.js";
+import { buildSystemPrompt } from "../prompt.js";
+
 const ai = new GoogleGenAI({ apiKey: config.gemini_api_key });
 
 export const generateQuestionsOrNotes = async (prompt) => {
@@ -89,4 +91,48 @@ export const generateSummarization = async (prompt, base64Image) => {
         },
     });
     return response;
-}
+};
+
+// const { ai, GEMINI_MODEL } = require("../config/gemini");
+
+const MAX_HISTORY = 6;
+
+// context fields come from the client: flatten and cap them so they can't smuggle instructions
+const clean = (v, max = 80) =>
+    String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
+
+export const solveDoubt = async ({ question, history = [], context = {} }) => {
+    const trimmed = history.slice(-MAX_HISTORY);
+    while (trimmed.length && trimmed[0].role !== "user") trimmed.shift(); // must start with a user turn
+
+    const contents = [
+        ...trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+        { role: "user", parts: [{ text: question }] },
+    ];
+
+    const response = await ai.models.generateContent({
+        // model: "gemini-3.5-flash",
+        model: "gemini-2.5-flash",
+        // model: "gemini-3.8-flash",
+        contents,
+        config: {
+            systemInstruction: buildSystemPrompt({
+                classLevel: clean(context.classLevel),
+                subject: clean(context.subject),
+                chapter: clean(context.chapter),
+            }),
+            temperature: 0.3, // low = fewer made-up facts
+            maxOutputTokens: 1000,
+            thinkingConfig: { thinkingBudget: 0 }, // 2.5-flash: stops thinking tokens eating the output budget. Remove if your model doesn't support it
+        },
+    });
+
+    const answer = response.text?.trim();
+    if (!answer) throw new Error("EMPTY_AI_RESPONSE");
+    return answer;
+};
+
+
+
+// module.exports = { DAILY_LIMIT, getUsed, incrementUsed };
+

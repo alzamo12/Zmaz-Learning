@@ -229,7 +229,7 @@ const deleteClassFromDB = async (id, userEmail) => {
 const getThisMonthClassesFromDB = async (query, userEmail) => {
     const classesCollection = await getCollection("classes");
 
-    const { year, month } = query;
+    const { year=2026, month=10 } = query;
     const { startOfMonth, endOfMonth } = getStartAndEndMonth(year, month);
     // console.log('dashboard classes services', startOfMonth, endOfMonth)
     const classes = await classesCollection.find({

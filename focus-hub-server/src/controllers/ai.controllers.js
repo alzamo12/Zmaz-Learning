@@ -1,5 +1,5 @@
 import { generateQuestionsOrNotes, generateSummarization } from "../services/ai.service.js";
-import { generateNotesPrompt, generateQuestionsPrompt, generateSummarizationPrompt } from "../prompt.js";
+import { generateNotesPrompt, generateQuestionsPrompt, generateSummarizationPrompt, buildSystemPrompt } from "../prompt.js";
 import sendResponse from "../utils/sendResponse.js";
 import sendError from "../utils/sendError.js";
 import { AppError } from "../utils/customError.js"
@@ -7,6 +7,11 @@ import { validateStudyMaterial } from "../utils/summarizeValidation.js";
 import { getCollection } from "../config/db.js";
 import multer from "multer";
 import sharp from "sharp";
+buildSystemPrompt
+// import { DAILY_LIMIT } from "../services/ai.doubtQuota.service.js";
+
+import { DAILY_LIMIT, getUsed, incrementUsed } from "../services/ai.doubtQuota.service.js";
+import { solveDoubt } from "../services/ai.service.js";
 
 export const handleGenerateQuestions = async (req, res) => {
     try {
@@ -149,4 +154,26 @@ export const handleGenerateSummarize = async (req, res) => {
             message: "Unable to generate study material right now.",
         });
     }
-}
+};
+
+
+export const askDoubt = async (req, res) => {
+    try {
+        const { question, history, context } = req.body;
+        const answer = await solveDoubt({ question: question.trim(), history, context });
+
+        // count only successful answers
+        const used = incrementUsed(req.user.email);
+        res.json({ success: true, data: { answer }, remaining: Math.max(DAILY_LIMIT - used, 0) });
+    } catch (err) {
+        console.error("Doubt solver error:", err.message);
+        res.status(502).json({ success: false, message: "The AI tutor is busy right now. Please try again." });
+    }
+};
+
+export const getUsage = (req, res) => {
+    const used = getUsed(req.user.email);
+    res.json({ success: true, limit: DAILY_LIMIT, used, remaining: Math.max(DAILY_LIMIT - used, 0) });
+};
+
+// module.exports = { askDoubt, getUsage };
