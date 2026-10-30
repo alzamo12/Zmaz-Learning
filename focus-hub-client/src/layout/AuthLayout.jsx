@@ -12,10 +12,10 @@ const AuthLayout = () => {
                 <div className="max-w-5xl mx-auto flex items-center justify-between">
                     <Link to="/" className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-md bg-primary text-base-100 flex items-center justify-center font-bold">
-                            FH
+                            ZL
                         </div>
                         <div className="hidden sm:block">
-                            <div className="text-sm font-bold text-neutral-900 dark:text-white">Focus Hub</div>
+                            <div className="text-sm font-bold text-neutral-900 dark:text-white">Zmaz Learning</div>
                             <div className="text-xs text-neutral-700 dark:text-accent">Home</div>
                         </div>
                     </Link>

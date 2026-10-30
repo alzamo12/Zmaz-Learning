@@ -231,7 +231,7 @@ export default function AiSummarizer() {
                 <header className="mb-8">
                     <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-sky-600 dark:text-sky-400">
                         <Sparkles size={17} />
-                        FOCUSHUB AI TOOLS
+                        Zmaz Learning AI TOOL
                     </div>
 
                     <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">

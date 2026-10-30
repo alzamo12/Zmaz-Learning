@@ -41,7 +41,7 @@ export default function PostQuestions() {
                         <div className="space-y-8">
                             <header>
                                 <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-                                    FocusHub Community
+                                    ZMAZ Learning Community
                                 </p>
 
                                 <h1 className="mt-2 text-3xl font-bold text-base-content">

@@ -68,6 +68,11 @@ const RootLayout = () => {
                 Post Ques.
                 </Link>
             </li>
+            <li>
+                <Link to="/dashboard/doubt-solver" className="rounded-md px-4 py-1 hover:bg-secondary/30">
+                Doubt Solver
+                </Link>
+            </li>
             {/* <li>
                 <Link to="/dashboard/pricing" className="rounded-md px-4 py-1 hover:bg-secondary/30">
                     Pricing

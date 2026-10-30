@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 const useTittle = (title) => {
     useEffect(() => {
-        document.title = `Focus Hub - ${title}`;
+        document.title = `ZMAZ LEARNING - ${title}`;
     }, [title]);
 };
 

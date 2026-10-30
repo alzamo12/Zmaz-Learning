@@ -5,7 +5,7 @@ const getDashboardDataFromDB = async (query, headers, url) => {
     console.log(url, year, month)
     const classesData = await axios.get(`${url}/api/classes/month?year=${year}&month=${month}`, {
         headers: headers,
-        'Content-Type': 'application/json'
+        // 'Content-Type': 'application/json'
         // validateStatus: status => status === 200 || status === 404
     });
     const tasks = await axios.get(`${url}/api/tasks/month?year=${year}&month=${month}`, {
