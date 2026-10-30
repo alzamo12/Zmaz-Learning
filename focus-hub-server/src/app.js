@@ -25,7 +25,8 @@ app.use(cors({
         'https://focus-hub-63922.firebaseapp.com',
         // 'https://focus-hub-client.vercel.app'
         'https://focus-hub-client.vercel.app',
-        "https://zmaz-learn.netlify.app"
+        // "https://zmaz-learn.netlify.app",
+        "https://zmaz-learning.netlify.app"
     ],
     // credentials: true,
 }));
