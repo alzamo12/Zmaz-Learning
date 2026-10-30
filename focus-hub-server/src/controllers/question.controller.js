@@ -7,7 +7,10 @@ import {
   addAnswer,
   acceptAnswer,
   getPostsByUserEmailService,
+  deleteUserQuestionFromDB,
 } from "../services/question.service.js";
+import sendError from "../utils/sendError.js";
+import sendResponse from "../utils/sendResponse.js";
 
 const allowedClasses = new Set([
   "Class 6",
@@ -278,7 +281,7 @@ export const getUserPostsController = async (req, res) => {
     // const { email } = req.query;
 
 
-    const posts = await getPostsByUserEmailService(req.query );
+    const posts = await getPostsByUserEmailService(req.query);
 
     return res.status(200).send({
       success: true,
@@ -294,3 +297,13 @@ export const getUserPostsController = async (req, res) => {
     });
   }
 };
+
+export const deleteUserQuestion = async (req, res) => {
+  try {
+    const result = await deleteUserQuestionFromDB(req.params.id);
+    sendResponse(res, 200, "Post deleted Successfully", result)
+
+  } catch (err) {
+    sendError(res, err.status || 500, err.message, err)
+  }
+}

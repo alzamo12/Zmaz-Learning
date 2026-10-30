@@ -127,8 +127,8 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                                 <label className="block mb-2 font-medium">Subject</label>
                                 <Select
                                     styles={customStyles}
-                                    options={subjects}
-                                    value={subject}
+                                    options={subjects || []}
+                                    value={subject || ''}
                                     onChange={setSubject}
                                     placeholder="Select subject..."
                                 />
@@ -139,8 +139,8 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                                 <label className="block mb-2 font-medium">Level</label>
                                 <Select
                                     styles={customStyles}
-                                    options={questionLevels}
-                                    value={level}
+                                    options={questionLevels || []}
+                                    value={level || ''}
                                     onChange={setLevel}
                                     placeholder="Select difficulty level..."
                                 />
@@ -152,7 +152,7 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                                 <Select
                                     styles={customStyles}
                                     options={subject ? chapters[subject.value] : []}
-                                    value={chapter}
+                                    value={chapter || ''}
                                     onChange={setChapter}
                                     placeholder={subject ? "Select chapter..." : "Select a subject first"}
                                     isDisabled={!subject}
@@ -165,7 +165,7 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                                 <Select
                                     styles={customStyles}
                                     options={chapter ? subTopics[subject.value][chapter.value] : []}
-                                    value={subTopic}
+                                    value={subTopic || ''}
                                     onChange={setSubTopic}
                                     placeholder={chapter ? "Select sub topic..." : "Select a chapter first"}
                                     isDisabled={!chapter}
@@ -178,8 +178,8 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                                     <label className="block mb-2 font-medium">Question Type</label>
                                     <Select
                                         styles={customStyles}
-                                        options={questionTypes}
-                                        value={type}
+                                        options={questionTypes || []}
+                                        value={type || ''}
                                         onChange={setType}
                                         placeholder="Select question type..."
                                     />
@@ -191,8 +191,8 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                                 <label className="block mb-2 font-medium">Language</label>
                                 <Select
                                     styles={customStyles}
-                                    options={languages}
-                                    value={language}
+                                    options={languages || []}
+                                    value={language || ""}
                                     onChange={setLanguage}
                                     placeholder={subject ? "Select language ..." : "Select a subject first"}
                                 />
@@ -205,7 +205,7 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                        ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}
                     `}
                             onClick={() => {
-                                const data = { subject, chapter, level, subTopic, type, language };
+                                const data = { subject, chapter, level, subTopic, type, language, grade:'SSC' };
                                 handleSubmit(data);
                             }}
                             disabled={isDisabled}
@@ -220,7 +220,12 @@ const GenerateForm = ({ formType, handleSubmit, retryAfter, isPending }) => {
                             }
                         </button>
                     </div> :
-                    <HSCNoteGenForm />
+                    <HSCNoteGenForm
+                        handleSubmit={handleSubmit}
+                        retryAfter={retryAfter}
+                        formType={formType}
+                        questionLevels={questionLevels}
+                    />
             }
 
         </div>

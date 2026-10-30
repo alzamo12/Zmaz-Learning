@@ -1,5 +1,6 @@
-import { ObjectId } from "mongodb";
-import { getCollection, getDB } from "../config/db.js";
+import {  ObjectId } from "mongodb";
+import { getCollection } from "../config/db.js";
+// import { query } from "express";
 
 const COLLECTION = "questions";
 
@@ -240,3 +241,12 @@ export const getPostsByUserEmailService = async (query) => {
 
     return result;
 };
+
+export const deleteUserQuestionFromDB = async (id) => {
+    const questionCollection = await getCollection(COLLECTION);
+    const query = {
+        _id: new ObjectId(id)
+    };
+    const result = await questionCollection.deleteOne(query);
+    return result
+}

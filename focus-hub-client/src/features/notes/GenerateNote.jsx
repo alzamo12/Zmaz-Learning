@@ -64,6 +64,7 @@ const GenerateNote = ({ handleGeneratedSaveNote }) => {
             return res.data
         },
         onSuccess: (data) => {
+            console.log(data)
             const clean = data.data
                 .replace(/^```json\s*/i, "")
                 .replace(/\s*```$/, "");
@@ -95,14 +96,16 @@ const GenerateNote = ({ handleGeneratedSaveNote }) => {
 
 
     const handleSubmit = async (data) => {
-        const { chapter, language, level, subTopic, subject, type } = data;
+        const { chapter, language, level, subTopic, subject, grade } = data;
+        console.log(data)
         const generateNotesData = {
             subject: subject.value,
             chapter: chapter.value,
             level: level.value,
             subTopic: subTopic.value,
-            type: type.value,
-            language: language.value
+            // type: type.value,
+            language: language.value,
+            grade
         };
         mutateAsync(generateNotesData)
     };

@@ -41,7 +41,7 @@ export const handleGenerateQuestions = async (req, res) => {
 export const handleGenerateNotes = async (req, res) => {
     // console.log(req.body);
     try {
-        const { subject, chapter, subTopic, level, language } = req.body;
+        const { subject, chapter, subTopic, level, language, grade } = req.body;
         if (!subject || !chapter || !subTopic || !level || !language) {
             throw new AppError(404, 'Invalid Information')
         };
@@ -51,7 +51,8 @@ export const handleGenerateNotes = async (req, res) => {
             chapter,
             subTopic,
             level,
-            language
+            language,
+            grade
         );
 
         const result = await generateQuestionsOrNotes(prompt);

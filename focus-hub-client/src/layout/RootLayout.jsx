@@ -6,7 +6,6 @@ import Sidebar from "../components/sidebar/Sidebar";
 import useAuth from "../hooks/useAuth";
 import { ToastContainer } from 'react-toastify';
 
-
 const RootLayout = () => {
     // mobile drawer open state
     const [drawerOpen, setDrawerOpen] = useState(false);
@@ -60,17 +59,17 @@ const RootLayout = () => {
             </li>
             <li>
                 <Link to="/dashboard/summarizer" className="rounded-md px-4 py-1 hover:bg-secondary/30">
-                AI Summarizer
+                    AI Summarizer
                 </Link>
             </li>
             <li>
                 <Link to="/dashboard/post-questions" className="rounded-md px-4 py-1 hover:bg-secondary/30">
-                Post Ques.
+                    Post Ques.
                 </Link>
             </li>
             <li>
                 <Link to="/dashboard/doubt-solver" className="rounded-md px-4 py-1 hover:bg-secondary/30">
-                Doubt Solver
+                    Doubt Solver
                 </Link>
             </li>
             {/* <li>
@@ -78,7 +77,7 @@ const RootLayout = () => {
                     Pricing
                 </Link>
             </li> */}
-    
+
             {/* <li>
                 <Link to="/settings" className="rounded-md px-4 py-1 hover:bg-secondary/30">
                     Settings
@@ -90,6 +89,8 @@ const RootLayout = () => {
     return (
         <div className="flex min-h-screen text-neutral-900">
             <ToastContainer />
+            {/* <RouterProvRootider router={router} /> */}
+
             {/* sidebar */}
             <Sidebar setDrawerOpen={setDrawerOpen}
                 drawerOpen={drawerOpen}

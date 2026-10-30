@@ -12,9 +12,9 @@ const subjects = [
 
 export default function QuestionFeed({
     className, setClassName, subject, setSubject, searchInput, setSearchInput, search, setSearch, page, setPage,
-    data, isPending, isError, error, isFetching
+    data, isPending, isError, error, isFetching,handleDeleteQuestion
 }) {
-   
+
 
     function updateFilter(setter, value) {
         setter(value);
@@ -101,18 +101,44 @@ export default function QuestionFeed({
                             key={question._id}
                             className="rounded-xl border border-slate-200 bg-base-100 dark:text-white p-5 transition hover:border-sky-300"
                         >
-                            <div className="mb-3 flex flex-wrap gap-2 text-xs">
-                                <span className="rounded-full bg-sky-50 px-3 py-1 text-sky-700">
-                                    {question.className}
-                                </span>
-                                <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
-                                    {question.subject}
-                                </span>
-                                {question.acceptedAnswerId && (
-                                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">
-                                        Answer accepted
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap gap-2 text-xs">
+                                    <span className="rounded-full bg-sky-50 px-3 py-1 text-sky-700">
+                                        {question.className}
                                     </span>
-                                )}
+                                    <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
+                                        {question.subject}
+                                    </span>
+                                    {question.acceptedAnswerId && (
+                                        <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">
+                                            Answer accepted
+                                        </span>
+                                    )}
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => handleDeleteQuestion(question._id)}
+                                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:border-red-300 hover:bg-red-100 active:scale-95 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40"
+                                    aria-label="Delete question"
+                                    title="Delete question"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        strokeWidth={1.8}
+                                        stroke="currentColor"
+                                        className="h-4 w-4"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M6 7h12m-10 0V5a1 1 0 011-1h6a1 1 0 011 1v2m-9 0l.7 13h6.6L15 7M10 11v5m4-5v5"
+                                        />
+                                    </svg>
+                                    <span>Delete</span>
+                                </button>
                             </div>
 
                             <Link
@@ -138,12 +164,8 @@ export default function QuestionFeed({
                             )}
 
                             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm text-slate-500 dark:text-slate-400">
-                                <span>
-                                    By {question.author?.name || "Student"}
-                                </span>
-                                <span>
-                                    {question.answers?.length || 0} answers
-                                </span>
+                                <span>By {question.author?.name || "Student"}</span>
+                                <span>{question.answers?.length || 0} answers</span>
                                 <Link
                                     to={`/dashboard/post-questions/${question._id}`}
                                     className="font-semibold text-primary"

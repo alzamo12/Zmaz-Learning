@@ -12,7 +12,8 @@ import axios from "axios";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify"
-import Swal from 'sweetalert2'
+import Swal from 'sweetalert2';
+import LanguageSelector from "../../components/languageSelector/LanguageSelector"
 
 const uploadImageToCloudinary = async (file) => {
     if (!file) return null;
@@ -297,6 +298,10 @@ const Profile = () => {
 
                         </div>
 
+                    </div>
+                    <div className="card">
+                        <h2>Language Settings</h2>
+                        <LanguageSelector />
                     </div>
                 </div>
 

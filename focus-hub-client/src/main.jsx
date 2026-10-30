@@ -6,6 +6,7 @@ import router from './router/router.jsx'
 import AuthProvider from './providers/AuthProvider/AuthProvider.jsx'
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import ThemeProvider from './providers/themeProvider/ThemeProvider.jsx'
+import GoogleTranslate from './components/goolgeTranslate/GoogleTranslate.jsx'
 
 const queryClient = new QueryClient();
 // window.auth = auth;
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')).render(
       <AuthProvider>
         <QueryClientProvider client={queryClient}>
           <RouterProvider router={router} />
+          <GoogleTranslate />
         </QueryClientProvider>
       </AuthProvider>
     </ThemeProvider>

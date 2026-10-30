@@ -462,7 +462,7 @@ const DoubtSolver = ({
 
                         <div>
                             <h2 className="font-semibold">
-                                Study assistant
+                                ZMAZ Learning AI
                             </h2>
                             <p className="mt-0.5 text-xs text-base-content/60">
                                 {contextLabel.length
@@ -587,7 +587,7 @@ const DoubtSolver = ({
                                         }`}
                                 >
                                     <p className="mb-1.5 px-1 text-xs font-semibold text-base-content/60">
-                                        {isUser ? "You" : "Study assistant"}
+                                        {isUser ? "You" : "ZNAZ Learning AI"}
                                     </p>
 
                                     <div
@@ -624,7 +624,7 @@ const DoubtSolver = ({
 
                             <div>
                                 <p className="mb-1.5 px-1 text-xs font-semibold text-base-content/60">
-                                    Study assistant
+                                    ZMAZ Learning AI
                                 </p>
                                 <div className="flex items-center gap-3 rounded-2xl rounded-tl-sm border border-base-300 bg-base-200/60 px-4 py-3">
                                     <span className="loading loading-dots loading-sm text-secondary" />
