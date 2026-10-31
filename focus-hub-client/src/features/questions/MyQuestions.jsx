@@ -51,7 +51,7 @@ const MyQuestions = () => {
                     }
                 });
                 // QueryClient.invalidateQueries({ queryKey: ['my-questions', 'questions'] })
-                                queryClient.invalidateQueries(["my-questions", 'questions']);
+                queryClient.invalidateQueries(["my-questions", 'questions']);
 
             }
         },
@@ -123,7 +123,7 @@ const MyQuestions = () => {
                     isError={isError}
                     error={error}
                     isFetching={isFetching}
-
+                    isDeletable={true}
                 />
             </section>
         </div>

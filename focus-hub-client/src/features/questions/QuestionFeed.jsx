@@ -12,7 +12,7 @@ const subjects = [
 
 export default function QuestionFeed({
     className, setClassName, subject, setSubject, searchInput, setSearchInput, search, setSearch, page, setPage,
-    data, isPending, isError, error, isFetching,handleDeleteQuestion
+    data, isPending, isError, error, isFetching,handleDeleteQuestion, isDeletable
 }) {
 
 
@@ -116,7 +116,9 @@ export default function QuestionFeed({
                                     )}
                                 </div>
 
-                                <button
+                              {
+                                isDeletable &&
+                                  <button
                                     type="button"
                                     onClick={() => handleDeleteQuestion(question._id)}
                                     className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:border-red-300 hover:bg-red-100 active:scale-95 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40"
@@ -139,6 +141,7 @@ export default function QuestionFeed({
                                     </svg>
                                     <span>Delete</span>
                                 </button>
+                              }
                             </div>
 
                             <Link

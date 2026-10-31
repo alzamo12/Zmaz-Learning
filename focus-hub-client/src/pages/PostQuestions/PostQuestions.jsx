@@ -61,7 +61,6 @@ export default function PostQuestions() {
                                 </h2>
 
                                 <QuestionFeed
-
                                     className={className}
                                     setClassName={setClassName}
                                     subject={subject}
@@ -77,6 +76,7 @@ export default function PostQuestions() {
                                     isError={isError}
                                     error={error}
                                     isFetching={isFetching}
+                                    isDeletable={false}
 
                                 />
                             </section>
