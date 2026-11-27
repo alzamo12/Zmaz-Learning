@@ -12,7 +12,6 @@ const handleGetSummarizationByIdFromDB = async (id, email) => {
     const summarizationCollection = await getCollection("summarizations");
 
     if (!ObjectId.isValid(id)) {
-        // return res.status(400).json({ message: "Invalid material ID." });
         throw new AppError(400, "Invalid Material ID")
     }
 

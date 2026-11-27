@@ -1,6 +1,3 @@
-// services/doubtQuota.service.js
-// In-memory placeholder. Resets on restart and breaks with multiple instances.
-// Swap these two functions to your DB (same signatures) before launch.
 export const DAILY_LIMIT = Number(process.env.DOUBT_DAILY_LIMIT || 10);
 const usage = new Map();
 

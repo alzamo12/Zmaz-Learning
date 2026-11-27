@@ -1,6 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 import config from "../config/env.js";
 import { buildSystemPrompt } from "../prompt.js";
+import { randomUUID } from "crypto";
+import { getCollection } from "../config/db.js";
 
 const ai = new GoogleGenAI({ apiKey: config.gemini_api_key });
 
@@ -101,19 +103,42 @@ const MAX_HISTORY = 6;
 const clean = (v, max = 80) =>
     String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
 
-export const solveDoubt = async ({ question, history = [], context = {} }) => {
-    const trimmed = history.slice(-MAX_HISTORY);
-    while (trimmed.length && trimmed[0].role !== "user") trimmed.shift(); // must start with a user turn
+export const solveDoubt = async ({ question, conversationId, context = {}, email }) => {
+    const chatCollection = await getCollection("doubtChats");
+    // const trimmed = history.slice(-MAX_HISTORY);
+    // while (trimmed.length && trimmed[0].role !== "user") trimmed.shift(); // must start with a user turn
+
+    // const contents = [
+    //     ...trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+    //     { role: "user", parts: [{ text: question }] },
+    // ];
+
+    const chatId = conversationId || randomUUID();
+    const existingChat = await chatCollection.findOne({
+        conversationId: chatId,
+        userEmail: email
+    });
+    const history = existingChat?.messages?.map((msg) => ({
+        role: msg.role,
+        text: msg.text
+    })) || [];
 
     const contents = [
-        ...trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-        { role: "user", parts: [{ text: question }] },
+        // Previous conversation history
+        ...history.map(({ role, text }) => ({
+            role,
+            parts: [{ text }]
+        })),
+
+        // Current question
+        {
+            role: "user",
+            parts: [{ text: question }]
+        }
     ];
 
     const response = await ai.models.generateContent({
-        // model: "gemini-3.5-flash",
         model: "gemini-2.5-flash",
-        // model: "gemini-3.8-flash",
         contents,
         config: {
             systemInstruction: buildSystemPrompt({
@@ -126,13 +151,52 @@ export const solveDoubt = async ({ question, history = [], context = {} }) => {
             thinkingConfig: { thinkingBudget: 0 }, // 2.5-flash: stops thinking tokens eating the output budget. Remove if your model doesn't support it
         },
     });
-
     const answer = response.text?.trim();
+    const title = question.trim().slice(0, 60)
+    const now = new Date();
+
+    const messages = [
+        ...history,
+        {
+            role: "user",
+            text: question.trim(),
+            createdAt: now
+        },
+        {
+            role: "model",
+            text: answer || "",
+            createdAt: now
+        }
+    ];
+
+    await chatCollection.updateOne(
+        { conversationId: chatId, email },
+        {
+            $set: {
+                messages,
+                context,
+                updatedAt: now
+            },
+            $setOnInsert: {
+                conversationId: chatId,
+                email,
+                title,
+                createdAt: now
+            }
+        },
+        { upsert: true }
+    );
+    // const used = incrementUsed(req.user.email);
+
+
+    // const answer = response.text?.trim();
     if (!answer) throw new Error("EMPTY_AI_RESPONSE");
-    return answer;
+    return {
+        answer,
+        conversationId: chatId,
+        title,
+        context,
+        createdAt: now,
+        updatedAt: now
+    }
 };
-
-
-
-// module.exports = { DAILY_LIMIT, getUsed, incrementUsed };
-

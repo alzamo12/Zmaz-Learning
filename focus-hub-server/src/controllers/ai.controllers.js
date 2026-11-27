@@ -66,8 +66,8 @@ export const handleGenerateNotes = async (req, res) => {
 export const handleGenerateSummarize = async (req, res) => {
     try {
         const summarizationCollection = await getCollection("summarizations");
-        console.log("api hit generate summarize");
-        // console.log(req.file)
+        // // console.log("api hit generate summarize");
+        // // console.log(req.file)
         if (!req.file) {
             return res.status(400).json({
                 message: "Please upload a page image.",
@@ -160,14 +160,14 @@ export const handleGenerateSummarize = async (req, res) => {
 
 export const askDoubt = async (req, res) => {
     try {
-        const { question, history, context } = req.body;
-        const answer = await solveDoubt({ question: question.trim(), history, context });
+        const { question, context, conversationId } = req.body;
+        const answer = await solveDoubt({ question: question.trim(), conversationId, context, email: req.user.email });
 
         // count only successful answers
         const used = incrementUsed(req.user.email);
-        res.json({ success: true, data: { answer }, remaining: Math.max(DAILY_LIMIT - used, 0) });
+        res.json({ success: true, data: answer, remaining: Math.max(DAILY_LIMIT - used, 0) });
     } catch (err) {
-        console.error("Doubt solver error:", err.message);
+        console.error("Doubt solver error:", err);
         res.status(502).json({ success: false, message: "The AI tutor is busy right now. Please try again." });
     }
 };

@@ -255,7 +255,7 @@ Your goal is to create notes that help a Bangladesh SSC student understand the t
 
 export const generateSummarizationPrompt = () => {
   const prompt = `
-You are FocusHub's educational study assistant.
+You are ZMAZ Learning's educational study assistant.
 
 Analyze the uploaded textbook or notebook page.
 
