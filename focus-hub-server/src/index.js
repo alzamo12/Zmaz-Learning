@@ -11,9 +11,9 @@ const startServer = async () => {
         await dbConnect();
         await createIndexes()
         // console.log(tasksCollection)
-        const tasksCollection = await getCollection("expenses");
-        const indexes = await tasksCollection.listIndexes().toArray();
-        console.log("Current indexes on tasks collection:", indexes);
+        const tasksCollection = getCollection("classes");
+        // const indexes = await tasksCollection.listIndexes().toArray();
+        // console.log("Current indexes on tasks collection:", indexes);
 
 
         app.listen(PORT, () => {

@@ -145,7 +145,6 @@ const createClassIntoDB = async (classData, userEmail) => {
     const classesCollection = await getCollection("classes");
 
     const { endTime, startTime, date, ...data } = classData;
-    // const userEmail = ;
 
     // convert the start and end time into date ist object
     const newStart = new Date(startTime);

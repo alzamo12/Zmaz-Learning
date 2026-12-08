@@ -3,9 +3,11 @@ import { getCollection } from "../config/db.js";
 export const createIndexes = async () => {
     const usersCollection = getCollection("users");
     const tasksCollection = getCollection("tasks");
-    const summarizationCollection =  getCollection("summarizations");
-    const expensesCollection =  getCollection("expenses");
+    const summarizationCollection = getCollection("summarizations");
+    const expensesCollection = getCollection("expenses");
     const notesCollection = getCollection("notes");
+    const classesCollection = getCollection("classes");
+    const budgetsCollection = getCollection("budgets");
 
     await usersCollection.createIndex(
         { email: 1 },
@@ -28,7 +30,7 @@ export const createIndexes = async () => {
     await tasksCollection.createIndex(
         {
             userEmail: 1,
-            date:1
+            date: 1
         },
         {
             name: "user_date_index"
@@ -78,6 +80,45 @@ export const createIndexes = async () => {
             name: "userEmail_1_subject_1_createdAt_-1_index"
         }
     )
+
+    // // 6 classes collection indexing
+
+    await classesCollection.createIndexes([
+        // 1. Upcoming and previous classes
+        {
+            key: {
+                userEmail: 1,
+                endTime: 1
+            },
+            name: "userEmail_1_endTime_1"
+        },
+
+        // 2. Class schedule overlap checking
+        {
+            key: {
+                userEmail: 1,
+                startTime: 1
+            },
+            name: "userEmail_1_startTime_1"
+        },
+
+        // 3. Monthly dashboard classes
+        {
+            key: {
+                userEmail: 1,
+                date: 1
+            },
+            name: "userEmail_1_date_1"
+        }
+    ]);
+
+    // 7. budget collection indexing
+    await budgetsCollection.createIndex(
+        {
+            userEmail: 1,
+            month: 1
+        }
+    );
 
     console.log("Indexes created successfully");
 };
