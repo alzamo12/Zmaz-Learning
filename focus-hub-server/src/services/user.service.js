@@ -4,16 +4,16 @@ import { validateUser } from "../utils/validateUser.js";
 const insertUserIntoDB = async (user) => {
     const usersCollection = await getCollection("users");
 
-    const { email } = user;
-    // const email = user?.email;
-    // console.log(email)
-    const isExist = await usersCollection.findOne({ email: email });
+    const { email, ...resUser } = user;
+    const normalizedEmail = email.trim().toLowerCase();
+    const isExist = await usersCollection.findOne({ email: normalizedEmail });
     if (isExist) {
         throw new AppError(400, 'User already Exist. Please login instead')
     }
 
     const userData = {
-        ...user,
+        ...resUser,
+        email: normalizedEmail,
         createdAt: new Date()
     };
     const result = await usersCollection.insertOne(userData);

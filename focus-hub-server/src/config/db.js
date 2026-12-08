@@ -1,62 +1,51 @@
 import { MongoClient, ServerApiVersion } from "mongodb";
 import config from "./env.js";
 
-const uri = `mongodb+srv://${config.db_user}:${config.db_pass}@cluster0.g8eto.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
-
+const uri = `mongodb+srv://${encodeURIComponent(config.db_user)}:${encodeURIComponent(config.db_pass)}@cluster0.g8eto.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 const client = new MongoClient(uri, {
   serverApi: {
     version: ServerApiVersion.v1,
     strict: true,
     deprecationErrors: true,
   },
+
+  // connection pool settings for each backend process
+  maxPoolSize: 10, // maximum number of connections in the pool
+  minPoolSize: 0, // minimum number of connections in the pool
+  maxIdleTimeMS: 60000, // maximum idle time for a connection in the pool
+  serverSelectionTimeoutMS: 5000, // maximum time to wait for a server selection
 });
 
-let db;
+export let db;
 let dbPromise;
 
 export const dbConnect = async () => {
-  try {
-    if (db) {
-      return db;
-    }
-
-    if (!dbPromise) {
-      dbPromise = client.connect();
-    }
-
-    await dbPromise;
-
-    db = client.db("focusHub");
-    // await db.collection("questions").createIndex({
-    //   createdAt: -1,
-    // });
-
-    // await db.collection("questions").createIndex({
-    //   className: 1,
-    //   subject: 1,
-    //   createdAt: -1,
-    // });
-    // db = client.db("focus-hub");  // dev database name
-    // console.log(uri)
-    // console.log("MongoDB connected", db);
-
+  if (db) {
     return db;
-  } catch (err) {
-    console.error(err);
   }
+
+  if (!dbPromise) {
+    dbPromise = client.connect()
+      .then(() => {
+        db = client.db("focusHub");
+        console.log("MongoDB connected successfully");
+        return db;
+      }).catch(error => {
+        dbPromise = null; // Reset dbPromise on failure 
+        throw error;
+      })
+  }
+  return dbPromise
 };
 
-export const getDB = async () => {
+export const getDB = () => {
   if (!db) {
-    // throw new Error("Database not initialized");
-    await dbConnect()
+    throw new Error("Database is not connected. Call dbConnect() first.");
   }
   return db;
 };
 
-export const getCollection = async (name) => {
-
-  const database = await getDB();
-
+export const getCollection = (name) => {
+  const database = getDB();
   return database.collection(name);
 };

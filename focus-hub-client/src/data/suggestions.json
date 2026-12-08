@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Explain a concept",
+    "description": "Understand a difficult topic step by step.",
+    "question": "Explain a difficult concept step by step, with an example.",
+    "icon": "book"
+  },
+  {
+    "title": "Solve a numerical",
+    "description": "Learn the method, not just the answer.",
+    "question": "Help me solve a numerical problem step by step.",
+    "icon": "calculator"
+  },
+  {
+    "title": "Understand a formula",
+    "description": "Learn what each symbol means and when to use it.",
+    "question": "Explain an important formula, its symbols, and when to use it.",
+    "icon": "formula"
+  }
+]

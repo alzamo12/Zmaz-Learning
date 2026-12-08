@@ -9,14 +9,14 @@ import budgetRoutes from "./routes/budget.routes.js";
 import expenseRoutes from "./routes/expense.routes.js";
 import notesRoutes from "./routes/note.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
-import paymentRoutes from "./routes/payment.routes.js";
-import { getCollection } from "./config/db.js";
 import summarizerRoutes from "./routes/summarizer.route.js"
 import questionRoutes from "./routes/question.routes.js"
 
 const app = express();
 
-app.use(express.json());
+app.use(express.json({
+    limit: "1mb"
+}));
 
 app.use(cors({
     origin: [
@@ -48,6 +48,13 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/summarization", summarizerRoutes);
 app.use("/api/questions", questionRoutes)
 app.use((err, req, res, next) => {
+    if(err.type === "entity.too.large") {
+        return res.status(413).json({
+            success:false,
+            message: "Request body is too large. Maximum allowed size is 1MB."
+        })
+    }
+
     if (err instanceof Error && err.name === "MulterError") {
         return res.status(400).json({
             message:
@@ -62,7 +69,7 @@ app.use((err, req, res, next) => {
     }
 
     console.error(err);
-    res.status(500).json({ message: "Internal server error." });
+   return res.status(500).json({ message: "Internal server error." });
 });
 
 export default app;
